@@ -31,6 +31,24 @@
 $ npm install
 ```
 
+## Acceso a los portales (desarrollo local)
+
+El backend requiere Node.js 20.11 o superior. Las cuentas, sesiones y clientes se guardan en SQLite (`new-wifi.sqlite` en el directorio desde el que se inicia el backend). No se generan clientes de ejemplo; los datos existentes se conservan. UISP, Omada y Clip aún no están integrados: las operaciones de servicio, consumo, dispositivos y pagos están deshabilitadas.
+
+Para crear el primer administrador, desde una terminal interactiva:
+
+```bash
+npm run build
+npm run create-admin
+npm run start
+```
+
+Luiis@201020
+
+La herramienta pide usuario, nombre, correo y contraseña sin mostrarla. La contraseña debe tener entre 12 y 256 caracteres. Inicia sesión en `http://localhost:4200/customer-login`, registra los clientes desde administración y usa la sección **Usuarios** para asignarles credenciales; comunícalas por un medio seguro. Cada usuario puede actualizar su perfil y contraseña. «Recordar sesión» conserva la sesión hasta 30 días; sin marcarlo se usa una cookie de sesión con límite de 12 horas. Cambiar la contraseña revoca las demás sesiones y cerrar sesión revoca la actual.
+
+`NEW_WIFI_DB` permite elegir otra ruta para la base de datos. Protege y respalda el archivo SQLite (incluidos sus archivos WAL cuando corresponda). `FRONTEND_ORIGIN` configura el único origen permitido para solicitudes con credenciales, por defecto `http://localhost:4200`. El frontend utiliza `/api` en su mismo origen; el servidor de desarrollo de Angular lo redirige al backend local. En producción es necesario configurar el proxy inverso para dirigir `/api` al backend, usar HTTPS y revisar las medidas operativas y de seguridad. El `nginx.conf` incluido aún no configura ese proxy. En `NODE_ENV=production` la cookie exige HTTPS.
+
 ## Compile and run the project
 
 ```bash

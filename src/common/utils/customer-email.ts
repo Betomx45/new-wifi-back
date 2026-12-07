@@ -1,0 +1,4 @@
+export function isValidCustomerEmail(value: unknown): value is string {
+  return typeof value === 'string' && value.length <= 254 &&
+    (value === '' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value));
+}
